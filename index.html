@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerFit Gym | Bengaluru</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#111;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#000;position:sticky;top:0}
+.logo{font-size:28px;font-weight:bold;color:#ffcc00}
+nav a{color:#fff;text-decoration:none;margin-left:20px}
+.hero{padding:90px 6%;text-align:center;background:linear-gradient(135deg,#000,#333)}
+.hero h1{font-size:52px}.hero span{color:#ffcc00}
+.hero p{margin:18px 0;color:#ddd}
+.btn{background:#ffcc00;color:#000;padding:14px 28px;border:none;border-radius:30px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:60px 6%;text-align:center}
+h2{font-size:36px;margin-bottom:30px;color:#ffcc00}
+.cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.card{background:#1e1e1e;padding:30px;border-radius:16px;width:280px}
+.price{font-size:34px;color:#ffcc00;margin:15px 0}
+.card li{list-style:none;margin:10px 0;color:#ccc}
+.popular{border:2px solid #ffcc00;transform:scale(1.05)}
+input,select{width:100%;max-width:420px;padding:14px;margin:10px auto;display:block;border-radius:10px;border:none}
+#result{font-size:20px;margin-top:15px;color:#ffcc00}
+footer{background:#000;padding:25px;text-align:center;color:#aaa}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#25D366;color:#fff;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold}
+@media(max-width:700px){.hero h1{font-size:36px}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">💪 PowerFit</div>
+<nav><a href="#plans">Plans</a><a href="#bmi">BMI</a><a href="#trainers">Trainers</a><a href="#trial">Free Trial</a></nav>
+</header>
+
+<div class="hero">
+<h1>Stronger Every <span>Day.</span></h1>
+<p>Bengaluru's friendly neighbourhood gym. Open 5 AM - 10 PM, all days.</p>
+<a class="btn" href="#trial">Book Free Trial</a>
+</div>
+
+<section id="plans">
+<h2>Membership Plans</h2>
+<div class="cards">
+<div class="card"><h3>Basic</h3><div class="price">₹999<span style="font-size:16px">/month</span></div><li>✔ Gym access</li><li>✔ Locker</li><li>✔ 1 fitness assessment</li></div>
+<div class="card popular"><h3>Pro ⭐ Popular</h3><div class="price">₹1,499<span style="font-size:16px">/month</span></div><li>✔ Gym + cardio</li><li>✔ Diet plan</li><li>✔ Group classes</li></div>
+<div class="card"><h3>Elite</h3><div class="price">₹2,499<span style="font-size:16px">/month</span></div><li>✔ Personal trainer</li><li>✔ Diet + supplements guide</li><li>✔ Guest passes</li></div>
+</div>
+</section>
+
+<section id="bmi">
+<h2>BMI Calculator</h2>
+<input type="number" id="height" placeholder="Height in cm (ex: 165)">
+<input type="number" id="weight" placeholder="Weight in kg (ex: 60)">
+<button class="btn" onclick="calcBMI()">Calculate BMI</button>
+<div id="result"></div>
+</section>
+
+<section id="trainers">
+<h2>Our Trainers</h2>
+<div class="cards">
+<div class="card"><h3>🏋️ Arjun</h3><p>Strength Coach<br>6 years experience</p></div>
+<div class="card"><h3>🧘 Priya</h3><p>Yoga & Mobility<br>5 years experience</p></div>
+<div class="card"><h3>🔥 Vikram</h3><p>Weight Loss Coach<br>7 years experience</p></div>
+</div>
+</section>
+
+<section id="trial">
+<h2>Book Your Free Trial</h2>
+<input id="name" placeholder="Your name">
+<input id="phone" placeholder="Phone number">
+<select id="goal"><option>Weight Loss</option><option>Muscle Gain</option><option>General Fitness</option></select>
+<button class="btn" onclick="bookTrial()">Book Trial</button>
+<div id="result2" style="margin-top:15px;color:#25D366"></div>
+</section>
+
+<footer>PowerFit Gym, Bengaluru | 📞 +91 98XXX XXXXX | Open 5 AM - 10 PM</footer>
+<a class="whatsapp" href="https://wa.me/9198XXXXXXXX" target="_blank">💬 WhatsApp Us</a>
+
+<script>
+function calcBMI(){
+  let h=document.getElementById('height').value/100;
+  let w=document.getElementById('weight').value;
+  if(!h||!w){alert('Height and weight enter madi');return;}
+  let bmi=(w/(h*h)).toFixed(1);
+  let msg=bmi<18.5?'Underweight':bmi<25?'Healthy ✅':bmi<30?'Overweight':'Obese';
+  document.getElementById('result').innerText='Your BMI: '+bmi+' ('+msg+')';
+}
+function bookTrial(){
+  let n=document.getElementById('name').value;
+  let p=document.getElementById('phone').value;
+  if(!n||!p){alert('Name and phone enter madi');return;}
+  let trials=JSON.parse(localStorage.getItem('trials')||'[]');
+  trials.push({name:n,phone:p,goal:document.getElementById('goal').value});
+  localStorage.setItem('trials',JSON.stringify(trials));
+  document.getElementById('result2').innerText='✅ Thanks '+n+'! Your free trial is booked. We will call you soon.';
+}
+</script>
+</body>
+</html>
